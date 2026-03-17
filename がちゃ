@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ガチャゲーム</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: linear-gradient(135deg, #1e3c72, #2a5298);
+        color: white;
+    }
+    h1 {
+        margin-top: 20px;
+    }
+    #gachaBtn {
+        padding: 15px 30px;
+        font-size: 20px;
+        border: none;
+        border-radius: 10px;
+        background: gold;
+        cursor: pointer;
+        margin-top: 20px;
+    }
+    #result {
+        margin-top: 30px;
+        font-size: 24px;
+    }
+    .card {
+        margin: 20px auto;
+        padding: 20px;
+        width: 200px;
+        border-radius: 15px;
+        font-size: 20px;
+    }
+    .N { background: gray; }
+    .R { background: blue; }
+    .SR { background: purple; }
+    .SSR { background: orange; }
+</style>
+</head>
+<body>
+
+<h1>ガチャゲーム</h1>
+<button id="gachaBtn">ガチャを引く！</button>
+<div id="result"></div>
+
+<script>
+const characters = [
+    { name: "スライム", rarity: "N", rate: 50 },
+    { name: "ゴブリン", rarity: "N", rate: 25 },
+    { name: "ナイト", rarity: "R", rate: 15 },
+    { name: "ドラゴン", rarity: "SR", rate: 8 },
+    { name: "神竜", rarity: "SSR", rate: 2 }
+];
+
+function gacha() {
+    let rand = Math.random() * 100;
+    let sum = 0;
+
+    for (let char of characters) {
+        sum += char.rate;
+        if (rand < sum) {
+            showResult(char);
+            return;
+        }
+    }
+}
+
+function showResult(char) {
+    const resultDiv = document.getElementById("result");
+    resultDiv.innerHTML = `
+        <div class="card ${char.rarity}">
+            <p>${char.rarity}</p>
+            <p>${char.name}</p>
+        </div>
+    `;
+}
+
+document.getElementById("gachaBtn").addEventListener("click", gacha);
+</script>
+
+</body>
+</html>
